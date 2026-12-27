@@ -110,7 +110,7 @@ typedef struct _DnsBlocks {
 #define TYPE_STR_XEX	"XEX2"
 #define XBOX_XEX		"\\Device\\Harddisk0\\SystemPartition\\Compatibility"
 #define DASH_XEX		"\\SystemRoot\\dash.xex"
-#define HELPER_XEX		"\\Device\\Flash\\lhelper.xex"
+#define HELPER_XEX		"\\SystemRoot\\lhelper.xex"
 #define LIVE_REPL		"localhost"
 
 // max number of u32's that will be allocated for loading kxam.patch

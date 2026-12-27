@@ -21,6 +21,7 @@
 
 #define XEXLOAD_DASH	"\\Device\\Flash\\dash.xex"
 #define XEXLOAD_DASH2	"\\SystemRoot\\dash.xex"
+#define FILESYSTEMS_PATH	"\\Device\\Harddisk0\\Partition1\\Filesystems\\"
 static char dashHdd[MAX_PATH];
 static char dashStartup[MAX_PATH];
 
@@ -207,6 +208,24 @@ char* enumButtons(DWORD pad, char* xex)
 	return xex;
 }
 
+// matches \Device\Harddisk0\Partition1\Filesystems\<any folder>\dash.xex
+static BOOL isFilesystemsDash(const char* xexName)
+{
+	const char* folder;
+	const char* file;
+	if(strnicmp(xexName, FILESYSTEMS_PATH, strlen(FILESYSTEMS_PATH)) != 0)
+	{
+		return FALSE;
+	}
+	folder = xexName + strlen(FILESYSTEMS_PATH);
+	file = strchr(folder, '\\');
+	if((file == NULL)||(file == folder))
+	{
+		return FALSE;
+	}
+	return (stricmp(file, "\\dash.xex") == 0);
+}
+
 BOOL isXexDash(const char* xexName)
 {
 	if(xexName != NULL)
@@ -217,6 +236,10 @@ BOOL isXexDash(const char* xexName)
 			return TRUE;
 		else if(stricmp(xexName, dashHdd) == 0)
 			return TRUE;
+		else if(isFilesystemsDash(xexName))
+		{
+			return TRUE;
+		}
 	}
 	return FALSE;
 }
@@ -1079,7 +1102,7 @@ extern DWORD dlaunchGetDriveList(DWORD dev, PCHAR devDest, PCHAR mountName, PCHA
 BOOL LhelperExists(VOID)
 {
 	BOOL ret = FALSE;
-	MountPath("tmt:", "\\Device\\Flash\\", FALSE);
+	MountPath("tmt:", "\\SystemRoot\\", FALSE);
 	if(fileExists("tmt:\\lhelper.xex"))
 		ret = TRUE;
 	else
