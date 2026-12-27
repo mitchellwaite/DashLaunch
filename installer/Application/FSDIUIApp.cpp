@@ -35,7 +35,7 @@ HRESULT CFSDIUIApp::InitializeUI( void * pInitData )
 	lDbgPrint("InitializeUI: mount sysroot\n");
 #endif
 	XboxUtil::GetInstance().MountPath("media:", "\\SystemRoot");
-	XboxUtil::GetInstance().MountPath("sysmedia:", "\\Device\\Flash\\");
+	XboxUtil::GetInstance().MountPath("sysmedia:", "\\SystemRoot\\");
 	XboxUtil::GetInstance().MountPath("xsep:", "\\sep");
 #ifdef LOG_EXTRA_OUT
 	lDbgPrint("InitializeUI: NAND init\n");
